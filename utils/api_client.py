@@ -1,3 +1,5 @@
+import os
+import mimetypes
 from utils.auth import get_auth_token
 from utils.config import BASE_URL
 import requests
@@ -11,17 +13,32 @@ class APIClient:
 
         self.headers = {
             "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}"
+            "Authorization": f"Bearer {token}",
         }
 
     def get(self, endpoint):
-        return requests.get(BASE_URL + endpoint, headers=self.headers)
+        return requests.get(BASE_URL + endpoint, headers=self.headers, verify=False)
 
     def post(self, endpoint, data):
-        return requests.post(BASE_URL + endpoint, headers=self.headers, json=data)
+        return requests.post(BASE_URL + endpoint, headers=self.headers, json=data, verify=False)
 
     def put(self, endpoint, data):
-        return requests.put(BASE_URL + endpoint, headers=self.headers, json=data)
+        return requests.put(BASE_URL + endpoint, headers=self.headers, json=data, verify=False)
 
     def delete(self, endpoint):
-        return requests.delete(BASE_URL + endpoint, headers=self.headers)
+        return requests.delete(BASE_URL + endpoint, headers=self.headers, verify=False)
+
+    def upload_file(self, endpoint, file_path, form_fields=None):
+        """Upload a file using multipart/form-data."""
+        headers = {"Authorization": self.headers["Authorization"]}
+        filename = os.path.basename(file_path)
+        content_type = mimetypes.guess_type(file_path)[0] or "application/octet-stream"
+        with open(file_path, "rb") as f:
+            files = {"file": (filename, f, content_type)}
+            return requests.post(
+                BASE_URL + endpoint,
+                headers=headers,
+                files=files,
+                data=form_fields or {},
+                verify=False,
+            )

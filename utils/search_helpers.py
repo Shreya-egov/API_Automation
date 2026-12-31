@@ -23,6 +23,6 @@ def search_entity(entity_type, token, client, entity_id, payload_file, endpoint,
 
 
 def extract_id_from_file(label):
-    with open("output/ids.txt", "r") as f:
+    with open("data/outputs/ids.txt", "r") as f:
         lines = f.readlines()
     return next((line.split(":", 1)[1].strip() for line in lines if line.startswith(label)), None)
