@@ -98,7 +98,7 @@ Add the following secrets to your repository:
 |------------|-------------|---------------|
 | `BASE_URL` | API base URL | `https://unified-qa.digit.org` |
 | `API_USERNAME` | API username for authentication | `MDMSMZ` |
-| `API_PASSWORD` | API password | `eGov@1234` |
+| `API_PASSWORD` | API password | `your_password` |
 | `TENANTID` | Tenant identifier | `mz` |
 | `USERTYPE` | User type | `EMPLOYEE` |
 | `CLIENT_AUTH_HEADER` | OAuth2 client auth header (base64) | `Basic ZWdvdi11c2VyLWNsaWVudDo=` |
