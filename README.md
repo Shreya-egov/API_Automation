@@ -182,7 +182,7 @@ pytest tests/test_01_boundary_hierarchy_create.py -v
 |----------|-------------|---------|----------|
 | `BASE_URL` | API base URL | `https://unified-qa.digit.org` | Yes |
 | `USERNAME` | API username | `MDMSMZ` | Yes |
-| `PASSWORD` | API password | `eGov@1234` | Yes |
+| `PASSWORD` | API password | `your_password` | Yes |
 | `TENANTID` | Tenant identifier | `mz` | Yes |
 | `USERTYPE` | User type | `EMPLOYEE` | Yes |
 | `CLIENT_AUTH_HEADER` | Basic auth header for OAuth | `Basic ZWdvdi11c2VyLWNsaWVudDo=` | Yes |
